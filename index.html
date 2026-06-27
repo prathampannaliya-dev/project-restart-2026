@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="violet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project Restart 2026 — Your Premium Productivity Hub" />
+  <meta name="theme-color" content="#07071a" />
+  <title>Project Restart 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!--  LOADING SCREEN                                               -->
+<!-- ============================================================ -->
+<div id="loading-screen" aria-hidden="true">
+  <div class="loader-particles" id="loader-particles"></div>
+  <div class="loader-content">
+    <div class="loader-orb">
+      <div class="loader-orb-ring r1"></div>
+      <div class="loader-orb-ring r2"></div>
+      <div class="loader-orb-ring r3"></div>
+      <span class="loader-orb-symbol">⟡</span>
+    </div>
+    <h1 class="loader-title">Project Restart <em>2026</em></h1>
+    <p class="loader-tagline">Initialising your productivity hub…</p>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
+    <span class="loader-pct" id="loader-pct">0%</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  APPLICATION SHELL                                            -->
+<!-- ============================================================ -->
+<div id="app" class="app-hidden">
+
+  <!-- ── SIDEBAR ─────────────────────────────────────────────── -->
+  <aside id="sidebar" role="navigation" aria-label="Main navigation">
+
+    <!-- Logo -->
+    <div class="sidebar-header">
+      <div class="app-logo">
+        <div class="logo-gem">⟡</div>
+        <div class="logo-wordmark">
+          <span class="logo-line1">Project</span>
+          <span class="logo-line2">Restart 2026</span>
+        </div>
+      </div>
+      <button class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" title="Collapse sidebar" aria-label="Collapse sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav" id="sidebar-nav">
+
+      <div class="nav-group">
+        <span class="nav-group-label">Overview</span>
+        <a class="nav-item active" data-page="dashboard" href="#dashboard" role="menuitem">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Productivity</span>
+        <a class="nav-item" data-page="tasks" href="#tasks" role="menuitem">
+          <span class="nav-icon" data-icon="tasks"></span>
+          <span class="nav-label">Daily Planner</span>
+          <span class="nav-badge" id="badge-tasks"></span>
+        </a>
+        <a class="nav-item" data-page="habits" href="#habits" role="menuitem">
+          <span class="nav-icon" data-icon="habits"></span>
+          <span class="nav-label">Habits</span>
+        </a>
+        <a class="nav-item" data-page="pomodoro" href="#pomodoro" role="menuitem">
+          <span class="nav-icon" data-icon="pomodoro"></span>
+          <span class="nav-label">Pomodoro</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Knowledge</span>
+        <a class="nav-item" data-page="notes" href="#notes" role="menuitem">
+          <span class="nav-icon" data-icon="notes"></span>
+          <span class="nav-label">Notes</span>
+        </a>
+        <a class="nav-item" data-page="study" href="#study" role="menuitem">
+          <span class="nav-icon" data-icon="study"></span>
+          <span class="nav-label">Study Tracker</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Life</span>
+        <a class="nav-item" data-page="goals" href="#goals" role="menuitem">
+          <span class="nav-icon" data-icon="goals"></span>
+          <span class="nav-label">Goals</span>
+        </a>
+        <a class="nav-item" data-page="calendar" href="#calendar" role="menuitem">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span class="nav-label">Calendar</span>
+        </a>
+        <a class="nav-item" data-page="journal" href="#journal" role="menuitem">
+          <span class="nav-icon" data-icon="journal"></span>
+          <span class="nav-label">Journal</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Insights</span>
+        <a class="nav-item" data-page="stats" href="#stats" role="menuitem">
+          <span class="nav-icon" data-icon="stats"></span>
+          <span class="nav-label">Statistics</span>
+        </a>
+        <a class="nav-item" data-page="settings" href="#settings" role="menuitem">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <!-- Sidebar Footer: daily progress pill -->
+    <div class="sidebar-footer">
+      <div class="sidebar-progress-card">
+        <div class="spc-top">
+          <span class="spc-label">Today's Progress</span>
+          <span class="spc-pct" id="sidebar-progress-pct">0%</span>
+        </div>
+        <div class="spc-bar">
+          <div class="spc-fill" id="sidebar-progress-fill"></div>
+        </div>
+        <div class="spc-bottom">
+          <span id="sidebar-tasks-done">0 tasks done</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── MOBILE OVERLAY ──────────────────────────────────────── -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- ── MAIN CONTENT ────────────────────────────────────────── -->
+  <main id="main-content">
+
+    <!-- Top Bar -->
+    <header id="topbar" role="banner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6"  x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="page-breadcrumb">
+          <h2 id="page-title">Dashboard</h2>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="global-search" placeholder="Search everything…" autocomplete="off" />
+          <span class="search-shortcut">⌘K</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="theme-toggle-btn" title="Toggle theme" aria-label="Toggle theme">
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1"  x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22"  y1="4.22"  x2="5.64"  y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1"  y1="12" x2="3"  y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22"  y1="19.78" x2="5.64"  y2="18.36"></line>
+            <line x1="18.36" y1="5.64"  x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn notif-btn" id="notif-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" id="notif-dot"></span>
+        </button>
+        <div class="user-avatar" id="user-avatar" title="Settings">U</div>
+      </div>
+    </header>
+
+    <!-- ── PAGES CONTAINER ──────────────────────────────────── -->
+    <div id="pages-container">
+
+      <!-- =========================================================
+           PAGE: DASHBOARD
+           ========================================================= -->
+      <section class="page active" id="page-dashboard" aria-label="Dashboard">
+        <!-- Content generated by Dashboard module in script.js -->
+        <div id="dashboard-content"></div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: DAILY PLANNER / TASKS
+           ========================================================= -->
+      <section class="page" id="page-tasks" aria-label="Daily Planner">
+        <div class="page-toolbar">
+          <div class="filter-pills" id="task-filter-pills">
+            <button class="pill active" data-filter="all">All</button>
+            <button class="pill" data-filter="today">Today</button>
+            <button class="pill" data-filter="upcoming">Upcoming</button>
+            <button class="pill" data-filter="completed">Done</button>
+          </div>
+          <div class="toolbar-actions">
+            <select id="task-category-select" class="select-sm" aria-label="Filter by category">
+              <option value="">All Categories</option>
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="health">Health</option>
+              <option value="study">Study</option>
+              <option value="other">Other</option>
+            </select>
+            <select id="task-priority-select" class="select-sm" aria-label="Filter by priority">
+              <option value="">All Priorities</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <button class="btn-primary" id="add-task-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add Task
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick-add inline bar -->
+        <div class="quick-add-bar" id="quick-add-bar">
+          <input type="text" id="quick-task-input" class="quick-task-input" placeholder="Add a task… press Enter to save" autocomplete="off" />
+          <div class="quick-add-meta">
+            <select id="qa-priority" class="select-xs">
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+            <select id="qa-category" class="select-xs">
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="health">Health</option>
+              <option value="study">Study</option>
+              <option value="other">Other</option>
+            </select>
+            <input type="date" id="qa-due" class="input-xs" />
+            <button class="btn-ghost btn-sm" id="qa-cancel">Cancel</button>
+            <button class="btn-primary btn-sm" id="qa-save">Save</button>
+          </div>
+        </div>
+
+        <div id="task-list" class="task-list" role="list" aria-label="Tasks"></div>
+        <div id="task-empty" class="empty-state" style="display:none">
+          <div class="empty-icon">✓</div>
+          <h3>All clear!</h3>
+          <p>No tasks here. Add one to get started.</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: HABITS
+           ========================================================= -->
+      <section class="page" id="page-habits" aria-label="Habit Tracker">
+        <div class="page-toolbar">
+          <div class="toolbar-actions">
+            <button class="btn-primary" id="add-habit-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add Habit
+            </button>
+          </div>
+        </div>
+        <div id="habits-content"></div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: POMODORO TIMER
+           ========================================================= -->
+      <section class="page" id="page-pomodoro" aria-label="Pomodoro Timer">
+        <div id="pomodoro-content"></div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: NOTES
+           ========================================================= -->
+      <section class="page" id="page-notes" aria-label="Notes">
+        <div class="page-toolbar">
+          <div class="search-box search-box-sm">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="notes-search" placeholder="Search notes…" autocomplete="off" />
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn-primary" id="add-note-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              New Note
+            </button>
+          </div>
+        </div>
+        <div id="notes-grid" class="notes-grid"></div>
+        <div id="notes-empty" class="empty-state" style="display:none">
+          <div class="empty-icon">📝</div>
+          <h3>No notes yet</h3>
+          <p>Create a note to capture your thoughts.</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: GOALS
+           ========================================================= -->
+      <section class="page" id="page-goals" aria-label="Goal Manager">
+        <div class="page-toolbar">
+          <div class="toolbar-actions">
+            <button class="btn-primary" id="add-goal-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              New Goal
+            </button>
+          </div>
+        </div>
+        <div id="goals-grid" class="goals-grid"></div>
+        <div id="goals-empty" class="empty-state" style="display:none">
+          <div class="empty-icon">🎯</div>
+          <h3>No goals yet</h3>
+          <p>Set a goal and start making progress.</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: CALENDAR
+           ========================================================= -->
+      <section class="page" id="page-calendar" aria-label="Calendar">
+        <div id="calendar-content"></div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: STUDY TRACKER
+           ========================================================= -->
+      <section class="page" id="page-study" aria-label="Study Tracker">
+        <div class="page-toolbar">
+          <div class="toolbar-actions">
+            <button class="btn-primary" id="log-study-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Log Session
+            </button>
+          </div>
+        </div>
+        <div id="study-content"></div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: JOURNAL
+           ========================================================= -->
+      <section class="page" id="page-journal" aria-label="Journal">
+        <div id="journal-content"></div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: STATISTICS
+           ========================================================= -->
+      <section class="page" id="page-stats" aria-label="Statistics">
+        <div id="stats-content"></div>
+      </section>
+
+      <!-- =========================================================
+           PAGE: SETTINGS
+           ========================================================= -->
+      <section class="page" id="page-settings" aria-label="Settings">
+        <div id="settings-content"></div>
+      </section>
+
+    </div><!-- /pages-container -->
+  </main><!-- /main-content -->
+
+</div><!-- /app -->
+
+<!-- ============================================================ -->
+<!--  MODAL SYSTEM                                                 -->
+<!-- ============================================================ -->
+<div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" style="display:none">
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+
+  <!-- ── TASK MODAL ──────────────────────────────────────────── -->
+  <div class="modal" id="modal-task" style="display:none">
+    <div class="modal-header">
+      <h3 id="task-modal-title">New Task</h3>
+      <button class="icon-btn modal-close" data-modal="task" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="task-id" />
+      <div class="form-group">
+        <label class="form-label">Task Title <span class="required">*</span></label>
+        <input type="text" id="task-title" class="form-input" placeholder="What needs to be done?" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea id="task-desc" class="form-textarea" rows="3" placeholder="Add details…"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select id="task-priority" class="form-input">
+            <option value="low">🟢 Low</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="high">🟠 High</option>
+            <option value="urgent">🔴 Urgent</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="task-category" class="form-input">
+            <option value="personal">Personal</option>
+            <option value="work">Work</option>
+            <option value="health">Health</option>
+            <option value="study">Study</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Due Date</label>
+          <input type="date" id="task-due" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Recurring</label>
+          <select id="task-recurring" class="form-input">
+            <option value="none">None</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-modal="task">Cancel</button>
+      <button class="btn-primary" id="save-task-btn">Save Task</button>
+    </div>
+  </div>
+
+  <!-- ── HABIT MODAL ─────────────────────────────────────────── -->
+  <div class="modal" id="modal-habit" style="display:none">
+    <div class="modal-header">
+      <h3 id="habit-modal-title">New Habit</h3>
+      <button class="icon-btn modal-close" data-modal="habit" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="habit-id" />
+      <div class="form-group">
+        <label class="form-label">Habit Name <span class="required">*</span></label>
+        <input type="text" id="habit-name" class="form-input" placeholder="e.g. Morning meditation" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Icon (emoji)</label>
+          <input type="text" id="habit-icon" class="form-input" placeholder="🧘" maxlength="4" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color</label>
+          <select id="habit-color" class="form-input">
+            <option value="violet">Violet</option>
+            <option value="blue">Blue</option>
+            <option value="emerald">Emerald</option>
+            <option value="rose">Rose</option>
+            <option value="amber">Amber</option>
+            <option value="sky">Sky</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Daily Target</label>
+          <input type="number" id="habit-target" class="form-input" value="1" min="1" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Unit</label>
+          <input type="text" id="habit-unit" class="form-input" placeholder="times / hours / glasses" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-modal="habit">Cancel</button>
+      <button class="btn-primary" id="save-habit-btn">Save Habit</button>
+    </div>
+  </div>
+
+  <!-- ── NOTE MODAL ──────────────────────────────────────────── -->
+  <div class="modal modal-lg" id="modal-note" style="display:none">
+    <div class="modal-header">
+      <div class="note-modal-tabs">
+        <button class="note-tab active" data-tab="write">Write</button>
+        <button class="note-tab" data-tab="preview">Preview</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="icon-btn" id="pin-note-btn" title="Pin note">📌</button>
+        <button class="icon-btn modal-close" data-modal="note" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="modal-body note-modal-body">
+      <input type="hidden" id="note-id" />
+      <input type="text" id="note-title" class="note-title-input" placeholder="Note title…" />
+      <input type="text" id="note-tags" class="form-input" placeholder="Tags (comma separated)" style="margin-bottom:12px" />
+      <div id="note-write-panel">
+        <textarea id="note-content" class="note-editor" placeholder="Write in Markdown…&#10;&#10;# Heading&#10;**bold**, *italic*, `code`&#10;- list item&#10;> blockquote"></textarea>
+      </div>
+      <div id="note-preview-panel" class="note-preview" style="display:none"></div>
+      <div class="note-autosave-indicator" id="note-autosave">Auto-saved</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-modal="note">Close</button>
+      <button class="btn-primary" id="save-note-btn">Save Note</button>
+    </div>
+  </div>
+
+  <!-- ── GOAL MODAL ──────────────────────────────────────────── -->
+  <div class="modal" id="modal-goal" style="display:none">
+    <div class="modal-header">
+      <h3 id="goal-modal-title">New Goal</h3>
+      <button class="icon-btn modal-close" data-modal="goal" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="goal-id" />
+      <div class="form-group">
+        <label class="form-label">Goal Title <span class="required">*</span></label>
+        <input type="text" id="goal-title" class="form-input" placeholder="What do you want to achieve?" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea id="goal-desc" class="form-textarea" rows="2" placeholder="Describe your goal…"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Deadline</label>
+          <input type="date" id="goal-deadline" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Progress (%)</label>
+          <input type="number" id="goal-progress" class="form-input" value="0" min="0" max="100" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Milestones</label>
+        <div id="milestone-list" class="milestone-list"></div>
+        <button class="btn-ghost btn-sm" id="add-milestone-btn" style="margin-top:8px">+ Add Milestone</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-modal="goal">Cancel</button>
+      <button class="btn-primary" id="save-goal-btn">Save Goal</button>
+    </div>
+  </div>
+
+  <!-- ── STUDY SESSION MODAL ─────────────────────────────────── -->
+  <div class="modal" id="modal-study" style="display:none">
+    <div class="modal-header">
+      <h3>Log Study Session</h3>
+      <button class="icon-btn modal-close" data-modal="study" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Subject <span class="required">*</span></label>
+        <input type="text" id="study-subject" class="form-input" list="study-subjects-list" placeholder="Mathematics, Physics…" />
+        <datalist id="study-subjects-list"></datalist>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Hours Studied</label>
+          <input type="number" id="study-hours" class="form-input" value="1" min="0.25" max="24" step="0.25" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" id="study-date" class="form-input" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Chapters Covered</label>
+          <input type="text" id="study-chapters" class="form-input" placeholder="e.g. Ch 4–6, Integration" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Revision Count</label>
+          <input type="number" id="study-revisions" class="form-input" value="0" min="0" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea id="study-notes" class="form-textarea" rows="2" placeholder="What did you learn?"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-modal="study">Cancel</button>
+      <button class="btn-primary" id="save-study-btn">Log Session</button>
+    </div>
+  </div>
+
+  <!-- ── JOURNAL ENTRY MODAL ─────────────────────────────────── -->
+  <div class="modal modal-lg" id="modal-journal" style="display:none">
+    <div class="modal-header">
+      <h3 id="journal-modal-title">Today's Journal</h3>
+      <button class="icon-btn modal-close" data-modal="journal" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="journal-id" />
+      <input type="hidden" id="journal-date" />
+      <div class="form-group">
+        <label class="form-label">How are you feeling?</label>
+        <div class="mood-selector" id="mood-selector">
+          <button class="mood-btn" data-mood="1" title="Terrible">😔</button>
+          <button class="mood-btn" data-mood="2" title="Bad">😕</button>
+          <button class="mood-btn" data-mood="3" title="Okay">😐</button>
+          <button class="mood-btn" data-mood="4" title="Good">🙂</button>
+          <button class="mood-btn" data-mood="5" title="Great">😊</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Journal Entry</label>
+        <textarea id="journal-content" class="form-textarea" rows="5" placeholder="Write about your day…"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Gratitude (3 things)</label>
+        <input type="text" id="journal-gratitude-1" class="form-input" placeholder="I'm grateful for…" style="margin-bottom:8px" />
+        <input type="text" id="journal-gratitude-2" class="form-input" placeholder="I'm grateful for…" style="margin-bottom:8px" />
+        <input type="text" id="journal-gratitude-3" class="form-input" placeholder="I'm grateful for…" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reflection</label>
+        <textarea id="journal-reflection" class="form-textarea" rows="3" placeholder="What did you learn today?"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-modal="journal">Cancel</button>
+      <button class="btn-primary" id="save-journal-btn">Save Entry</button>
+    </div>
+  </div>
+
+  <!-- ── CALENDAR EVENT MODAL ────────────────────────────────── -->
+  <div class="modal" id="modal-event" style="display:none">
+    <div class="modal-header">
+      <h3 id="event-modal-title">New Event</h3>
+      <button class="icon-btn modal-close" data-modal="event" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="event-id" />
+      <div class="form-group">
+        <label class="form-label">Event Title <span class="required">*</span></label>
+        <input type="text" id="event-title" class="form-input" placeholder="Event name" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" id="event-date" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time</label>
+          <input type="time" id="event-time" class="form-input" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea id="event-desc" class="form-textarea" rows="2" placeholder="Event details…"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Color</label>
+        <select id="event-color" class="form-input">
+          <option value="violet">Violet</option>
+          <option value="blue">Blue</option>
+          <option value="emerald">Emerald</option>
+          <option value="rose">Rose</option>
+          <option value="amber">Amber</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-modal="event">Cancel</button>
+      <button class="btn-primary" id="save-event-btn">Save Event</button>
+    </div>
+  </div>
+
+</div><!-- /modal-overlay -->
+
+<!-- ============================================================ -->
+<!--  TOAST NOTIFICATION CONTAINER                                 -->
+<!-- ============================================================ -->
+<div id="toast-container" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- ============================================================ -->
+<!--  SEARCH RESULTS OVERLAY                                       -->
+<!-- ============================================================ -->
+<div id="search-overlay" class="search-overlay" style="display:none">
+  <div class="search-results-panel">
+    <div id="search-results-list"></div>
+  </div>
+</div>
+
+<!-- Main application script -->
+<script src="script.js"></script>
+</body>
+</html>
